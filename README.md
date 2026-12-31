@@ -18,14 +18,33 @@ The circle packing function returns a canvas full of tangentially touching circl
 
 Include the library directly from `jsdelivr`  
 Make sure to include the p5.js library as well before the script   
+Call `getCirPack()` inside `setup()`, after `createCanvas()`, since it uses p5's `random()` and the canvas size  
 
-```
-<script src="https://cdn.jsdelivr.net/npm/p5@1.9.2/lib/p5.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/jesmehta/p5-circle-packing@v0.9.0/dist/CirclePack.js"></script>
+Save this as an `.html` file and open it in a browser
 
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.2/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/jesmehta/p5-circle-packing@v0.9.0/dist/CirclePack.js"></script>
+</head>
+<body>
 <script>
-  const foam = getCirPack(20, 25, 75, 1000, 500);
+  function setup() {
+    createCanvas(600, 400);
+    background(255);
+
+    // call this inside setup(), after createCanvas()
+    const foam = getCirPack(20, 25, 75, 1000, 50);
+
+    for (const c of foam) {
+      circle(c.x, c.y, c.bubRadius);
+    }
+  }
 </script>
+</body>
+</html>
 ```
 
 <!-- ## Use via `<script>` (no npm)
@@ -34,7 +53,7 @@ Make sure to include the p5.js library as well before the script
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/jesmehta/p5-circle-packing@v0.9.0/dist/CirclePack.js"></script>
 <script>
-  const foam = CirclePacking.getCirclePacking(20, 25, 75, 1000, 50);
+  const foam = CirclePacking.getCirPack(20, 25, 75, 1000, 50);
 </script>
 ``` -->
 
@@ -56,21 +75,22 @@ Specifies the max number of individual circles to be generated. This limit may n
 **How hard to try finding spaces : maxAttempts**  
 Specifies the number of attempts to try to find a viable location for each new circle before giving up. A high enough number ensures best possible packing, while low numbers give you a spaced out result.
 
-**Final diameter : maxRadius**  
-The size of the circle at which it is flagged to stop growing any more. If the value is large, it removes an upper limit to the circle's growth, but the actual limit may never be reached.
+**Final diameter : maxFinalRadius**  
+The size of the circle at which it is flagged to stop growing any more. If the value is large, it removes an upper limit to the circle's growth, but the actual limit may never be reached.  
+Note : in v0.9.0 this limit is not applied. Circles grow until they touch a neighbour, whatever the value.
 
 ## Outputs
 
 Catch the output in a variable to use it further
 
 ```
-let foam = CirclePacking.getCirclePacking(20, 25, 75, 1000, 50);
+let foam = getCirPack(20, 25, 75, 1000, 50);
 ```
 
 The variable `foam` now contains a list of circle objects, each with the following properties
 
 **Location : x, y**  
-**Size : bubRadius**
+**Size : bubRadius** (a diameter, like the input values)
 
 Access these and use them further by cycling through the list using a for loop.
 
